@@ -16,3 +16,7 @@ It is plain HTML, CSS and JavaScript, with no build step and no libraries. Recip
 python -m http.server 8000    # then open http://localhost:8000
 npm test                      # tests for the list, needs Node.js 22
 ```
+
+## Licence
+
+[MIT](LICENSE).
