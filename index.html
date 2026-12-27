@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drinks: plan a party, get a shopping list</title>
+  <meta name="description" content="Find drinks, choose how many glasses, and get one shopping list.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 6h22L16 18z' fill='%23d9482b'/><path d='M16 18v9m-6 0h12' stroke='%23123c36' stroke-width='3'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to the drinks</a>
+  <header>
+    <p class="brand">Drinks</p>
+    <h1>Pick the drinks. Get the shopping list.</h1>
+    <form id="search" role="search">
+      <label for="query">Drink name</label>
+      <div class="row">
+        <input id="query" type="search" placeholder="Mojito, coffee, lemonade" maxlength="60" autocomplete="off">
+        <button class="primary" type="submit">Search</button>
+      </div>
+      <label class="check"><input id="alcohol-free" type="checkbox"> Only drinks without alcohol</label>
+    </form>
+  </header>
+
+  <main>
+    <section id="results" aria-labelledby="results-title" tabindex="-1">
+      <h2 id="results-title">Drinks</h2>
+      <p id="status" role="status"></p>
+      <ul id="drinks"></ul>
+    </section>
+
+    <aside aria-labelledby="party-title">
+      <h2 id="party-title">Your party</h2>
+      <p id="empty">Add a drink to start your list.</p>
+      <ul id="party"></ul>
+      <div id="shopping" hidden>
+        <h3>Shopping list</h3>
+        <ul id="ingredients"></ul>
+        <button id="copy" type="button">Copy the list</button>
+        <span id="copied" role="status"></span>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <form method="dialog"><button aria-label="Close">Close</button></form>
+    <h2 id="details-title"></h2>
+    <p id="details-facts"></p>
+    <ul id="details-ingredients"></ul>
+    <p id="details-text"></p>
+  </dialog>
+
+  <footer>Recipes and photos: <a href="https://www.thecocktaildb.com/">TheCocktailDB</a></footer>
+</body>
+</html>
